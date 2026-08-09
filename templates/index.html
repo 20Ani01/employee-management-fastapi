@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Employee Management System</title>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            margin: 40px;
+
+            background-color: #f5f5f5;
+
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .filters {
+
+            background-color: white;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+        .filters h2 {
+
+            margin-top: 0;
+
+        }
+
+
+        .filter-row {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+
+
+        input {
+
+            padding: 10px;
+
+            font-size: 14px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 4px;
+
+        }
+
+
+        button {
+
+            padding: 10px 18px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            border: none;
+
+            border-radius: 4px;
+
+        }
+
+
+        .search-button {
+
+            background-color: #333;
+
+            color: white;
+
+        }
+
+
+        .clear-button {
+
+            background-color: #ddd;
+
+            color: black;
+
+        }
+
+
+        #employeeResult {
+
+            display: none;
+
+        }
+
+
+        #message {
+
+            margin-bottom: 15px;
+
+            font-weight: bold;
+
+        }
+
+
+        .table-container {
+
+            overflow-x: auto;
+
+            background-color: white;
+
+            border-radius: 8px;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            background-color: white;
+
+        }
+
+
+        th {
+
+            background-color: #333;
+
+            color: white;
+
+            padding: 12px;
+
+            text-align: left;
+
+            white-space: nowrap;
+
+        }
+
+
+        td {
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            white-space: nowrap;
+
+        }
+
+
+        tr:nth-child(even) {
+
+            background-color: #f2f2f2;
+
+        }
+
+
+        /* PAGINATION */
+
+        #pagination {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 6px;
+
+            margin-top: 20px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .page-button {
+
+            padding: 8px 12px;
+
+            border: 1px solid #ccc;
+
+            background-color: white;
+
+            cursor: pointer;
+
+            border-radius: 4px;
+
+        }
+
+
+        .page-button:hover {
+
+            background-color: #eee;
+
+        }
+
+
+        .page-button.active {
+
+            background-color: #333;
+
+            color: white;
+
+            border-color: #333;
+
+        }
+
+
+        .page-button:disabled {
+
+            cursor: not-allowed;
+
+            opacity: 0.5;
+
+        }
+
+
+        .dots {
+
+            padding: 8px 5px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <h1>Employee Management System</h1>
+
+
+    <!-- FILTER SECTION -->
+
+    <div class="filters">
+
+
+        <h2>Search Employees</h2>
+
+
+        <div class="filter-row">
+
+
+            <input
+
+                type="text"
+
+                id="name"
+
+                placeholder="Name"
+
+            >
+
+
+            <input
+
+                type="text"
+
+                id="department"
+
+                placeholder="Department"
+
+            >
+
+
+            <input
+
+                type="text"
+
+                id="designation"
+
+                placeholder="Designation"
+
+            >
+
+
+            <input
+
+                type="text"
+
+                id="joining_date"
+
+                placeholder="Joining Date"
+
+            >
+
+
+            <input
+
+                type="text"
+
+                id="location"
+
+                placeholder="Location"
+
+            >
+
+
+            <input
+
+                type="text"
+
+                id="employment_type"
+
+                placeholder="Employment Type"
+
+            >
+
+
+            <input
+
+                type="number"
+
+                id="employee_id"
+
+                placeholder="Employee ID"
+
+            >
+
+
+            <input
+
+                type="number"
+
+                id="salary"
+
+                placeholder="Salary"
+
+            >
+
+
+            <input
+
+                type="number"
+
+                id="age"
+
+                placeholder="Age"
+
+            >
+
+
+            <button
+
+                class="search-button"
+
+                onclick="searchEmployees()"
+
+            >
+
+                Search
+
+            </button>
+
+
+            <button
+
+                class="clear-button"
+
+                onclick="clearSearch()"
+
+            >
+
+                Clear
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- EMPLOYEE RESULT SECTION -->
+
+    <div id="employeeResult">
+
+
+        <div id="message"></div>
+
+
+        <div class="table-container">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Age</th>
+
+                        <th>Department</th>
+
+                        <th>Designation</th>
+
+                        <th>Salary</th>
+
+                        <th>Joining Date</th>
+
+                        <th>Location</th>
+
+                        <th>Employment Type</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="employeeTable">
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        <div id="pagination">
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+
+        // -----------------------------------------
+        // STORE CURRENT FILTERS
+        // -----------------------------------------
+
+        let currentFilters = {};
+
+
+        // -----------------------------------------
+        // GET FILTERS FROM INPUT FIELDS
+        // -----------------------------------------
+
+        function getFilters() {
+
+
+            const fields = [
+
+                "name",
+
+                "department",
+
+                "designation",
+
+                "joining_date",
+
+                "location",
+
+                "employment_type",
+
+                "employee_id",
+
+                "salary",
+
+                "age"
+
+            ];
+
+
+            const filters = {};
+
+
+            fields.forEach(function(field) {
+
+
+                const value =
+
+                    document
+
+                        .getElementById(field)
+
+                        .value
+
+                        .trim();
+
+
+                if (value !== "") {
+
+                    filters[field] = value;
+
+                }
+
+            });
+
+
+            return filters;
+
+        }
+
+
+        // -----------------------------------------
+        // SEARCH
+        // -----------------------------------------
+
+        async function searchEmployees() {
+
+
+            currentFilters = getFilters();
+
+
+            const params = new URLSearchParams();
+
+
+            Object.keys(currentFilters).forEach(
+
+                function(key) {
+
+
+                    params.append(
+
+                        key,
+
+                        currentFilters[key]
+
+                    );
+
+
+                }
+
+            );
+
+
+            let url = "/employees";
+
+
+            if (params.toString() !== "") {
+
+                url += "?" + params.toString();
+
+            }
+
+
+            try {
+
+
+                const response =
+
+                    await fetch(url);
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+
+                        "Failed to fetch employees"
+
+                    );
+
+                }
+
+
+                const result =
+
+                    await response.json();
+
+
+                displayEmployees(result);
+
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(error);
+
+
+                document
+
+                    .getElementById(
+
+                        "employeeResult"
+
+                    )
+
+                    .style.display = "block";
+
+
+                document
+
+                    .getElementById(
+
+                        "message"
+
+                    )
+
+                    .innerText =
+
+                    "Error loading employees.";
+
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // PAGINATION REQUEST
+        // -----------------------------------------
+
+        async function loadPage(page) {
+
+
+            const requestData = {
+
+                page: page,
+
+                ...currentFilters
+
+            };
+
+
+            try {
+
+
+                const response =
+
+                    await fetch(
+
+                        "/employees/page",
+
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+
+                                    "application/json"
+
+                            },
+
+                            body:
+
+                                JSON.stringify(
+
+                                    requestData
+
+                                )
+
+                        }
+
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+
+                        "Failed to load page"
+
+                    );
+
+                }
+
+
+                const result =
+
+                    await response.json();
+
+
+                displayEmployees(result);
+
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(error);
+
+
+                document
+
+                    .getElementById(
+
+                        "message"
+
+                    )
+
+                    .innerText =
+
+                    "Error loading page.";
+
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // DISPLAY EMPLOYEES
+        // -----------------------------------------
+
+        function displayEmployees(result) {
+
+
+            const employees = result.data;
+
+
+            const resultSection =
+
+                document.getElementById(
+
+                    "employeeResult"
+
+                );
+
+
+            const table =
+
+                document.getElementById(
+
+                    "employeeTable"
+
+                );
+
+
+            const message =
+
+                document.getElementById(
+
+                    "message"
+
+                );
+
+
+            resultSection.style.display = "block";
+
+
+            table.innerHTML = "";
+
+
+            // -------------------------------------
+            // NO RECORDS
+            // -------------------------------------
+
+            if (employees.length === 0) {
+
+
+                message.innerText =
+
+                    "No employees found.";
+
+
+                document
+
+                    .getElementById(
+
+                        "pagination"
+
+                    )
+
+                    .innerHTML = "";
+
+
+                return;
+
+            }
+
+
+            // -------------------------------------
+            // RECORD INFORMATION
+            // -------------------------------------
+
+            message.innerText =
+
+                "Showing " +
+
+                result.start_record +
+
+                "-" +
+
+                result.end_record +
+
+                " records out of " +
+
+                result.total_records;
+
+
+            // -------------------------------------
+            // ADD RECORDS TO TABLE
+            // -------------------------------------
+
+            employees.forEach(
+
+                function(employee) {
+
+
+                    const row =
+
+                        document.createElement(
+
+                            "tr"
+
+                        );
+
+
+                    row.innerHTML = `
+
+                        <td>
+
+                            ${employee.employee_id}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.name}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.email}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.age}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.department}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.designation}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.salary}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.joining_date}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.location}
+
+                        </td>
+
+                        <td>
+
+                            ${employee.employment_type}
+
+                        </td>
+
+                    `;
+
+
+                    table.appendChild(row);
+
+
+                }
+
+            );
+
+
+            // -------------------------------------
+            // CREATE PAGINATION
+            // -------------------------------------
+
+            createPagination(
+
+                result.current_page,
+
+                result.total_pages
+
+            );
+
+        }
+
+
+        // -----------------------------------------
+        // CREATE PAGINATION BUTTONS
+        // -----------------------------------------
+
+        function createPagination(
+
+            currentPage,
+
+            totalPages
+
+        ) {
+
+
+            const pagination =
+
+                document.getElementById(
+
+                    "pagination"
+
+                );
+
+
+            pagination.innerHTML = "";
+
+
+            if (totalPages <= 1) {
+
+                return;
+
+            }
+
+
+            const pages = [];
+
+
+            // -------------------------------------
+            // SMALL NUMBER OF PAGES
+            // -------------------------------------
+
+            if (totalPages <= 7) {
+
+
+                for (
+
+                    let i = 1;
+
+                    i <= totalPages;
+
+                    i++
+
+                ) {
+
+                    pages.push(i);
+
+                }
+
+            }
+
+
+            // -------------------------------------
+            // MANY PAGES
+            // -------------------------------------
+
+            else {
+
+
+                pages.push(1);
+
+                pages.push(2);
+
+                pages.push(3);
+
+
+                if (currentPage > 5) {
+
+                    pages.push("...");
+
+                }
+
+
+                let start = Math.max(
+
+                    4,
+
+                    currentPage - 1
+
+                );
+
+
+                let end = Math.min(
+
+                    totalPages - 3,
+
+                    currentPage + 1
+
+                );
+
+
+                for (
+
+                    let i = start;
+
+                    i <= end;
+
+                    i++
+
+                ) {
+
+
+                    if (!pages.includes(i)) {
+
+                        pages.push(i);
+
+                    }
+
+                }
+
+
+                if (
+
+                    !pages.includes("...") &&
+
+                    end < totalPages - 3
+
+                ) {
+
+                    pages.push("...");
+
+                }
+
+
+                pages.push(
+
+                    totalPages - 2
+
+                );
+
+                pages.push(
+
+                    totalPages - 1
+
+                );
+
+                pages.push(
+
+                    totalPages
+
+                );
+
+            }
+
+
+            // -------------------------------------
+            // REMOVE DUPLICATES
+            // -------------------------------------
+
+            const uniquePages = [];
+
+
+            pages.forEach(function(page) {
+
+
+                if (
+
+                    page === "..." ||
+
+                    !uniquePages.includes(page)
+
+                ) {
+
+                    uniquePages.push(page);
+
+                }
+
+
+            });
+
+
+            // -------------------------------------
+            // CREATE BUTTONS
+            // -------------------------------------
+
+            uniquePages.forEach(
+
+                function(page) {
+
+
+                    if (page === "...") {
+
+
+                        const span =
+
+                            document.createElement(
+
+                                "span"
+
+                            );
+
+
+                        span.className = "dots";
+
+                        span.innerText = "...";
+
+
+                        pagination.appendChild(
+
+                            span
+
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const button =
+
+                        document.createElement(
+
+                            "button"
+
+                        );
+
+
+                    button.className =
+
+                        "page-button";
+
+
+                    button.innerText = page;
+
+
+                    if (page === currentPage) {
+
+
+                        button.classList.add(
+
+                            "active"
+
+                        );
+
+                    }
+
+
+                    button.onclick =
+
+                        function() {
+
+                            loadPage(page);
+
+                        };
+
+
+                    pagination.appendChild(
+
+                        button
+
+                    );
+
+
+                }
+
+            );
+
+        }
+
+
+        // -----------------------------------------
+        // CLEAR SEARCH
+        // -----------------------------------------
+
+        function clearSearch() {
+
+
+            const fields = [
+
+                "name",
+
+                "department",
+
+                "designation",
+
+                "joining_date",
+
+                "location",
+
+                "employment_type",
+
+                "employee_id",
+
+                "salary",
+
+                "age"
+
+            ];
+
+
+            fields.forEach(function(field) {
+
+
+                document
+
+                    .getElementById(field)
+
+                    .value = "";
+
+
+            });
+
+
+            currentFilters = {};
+
+
+            document
+
+                .getElementById(
+
+                    "employeeTable"
+
+                )
+
+                .innerHTML = "";
+
+
+            document
+
+                .getElementById(
+
+                    "message"
+
+                )
+
+                .innerText = "";
+
+
+            document
+
+                .getElementById(
+
+                    "pagination"
+
+                )
+
+                .innerHTML = "";
+
+
+            document
+
+                .getElementById(
+
+                    "employeeResult"
+
+                )
+
+                .style.display = "none";
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
